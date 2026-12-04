@@ -1,0 +1,33 @@
+/* Structure of doubly linked list Node
+class Node {
+  public:
+    int data;
+    Node *next;
+    Node *prev;
+
+    Node(int x) {
+        data = x;
+        next = nullptr;
+        prev = nullptr;
+    }
+};*/
+class Solution {
+  public:
+    vector<vector<int>> displayList(Node *head) {
+       vector<int>fro;
+       vector<int>bac;
+       Node* ptr = head;
+       Node* last;
+       while(ptr != nullptr){
+           fro.push_back( ptr->data);
+           last =ptr;
+           ptr = ptr->next;
+       }
+       ptr = last;
+       while(ptr!= nullptr){
+           bac.push_back(ptr->data);
+           ptr = ptr->prev;
+       }
+       return {fro ,bac} ;
+    }
+};
