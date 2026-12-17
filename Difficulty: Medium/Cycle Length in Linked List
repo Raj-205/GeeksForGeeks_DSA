@@ -1,0 +1,35 @@
+/* Structure of Linked List Node
+class Node {
+ public:
+    int data;
+    Node *next;
+    Node(int x) {
+        data = x;
+        next = nullptr;
+    }
+};*/
+
+class Solution {
+  public:
+    int ans( Node* slow , Node* fast){
+        int cnt =0;
+        do {
+                cnt++;
+                fast = fast->next;
+            } while(slow != fast);
+
+            return cnt;
+    }
+    int lengthOfLoop(Node *head) {
+       Node* slow = head;
+       Node* fast = head;
+       while( fast!= nullptr && fast->next != nullptr){
+           slow = slow->next;
+           fast = fast->next->next;
+           if( slow == fast){
+                return ans( slow, fast);
+           }
+       }
+       return 0;
+    }
+};
