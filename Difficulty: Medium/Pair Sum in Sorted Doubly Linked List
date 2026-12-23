@@ -1,0 +1,41 @@
+/* Structure of Doubly Linked List Node
+class Node {
+  public:
+    int data;
+    Node *next;
+    Node *prev;
+
+    Node(int val) {
+        data = val;
+        next = nullptr;
+        prev = nullptr;
+    }
+}; */
+
+class Solution {
+  public:
+    vector<vector<int>> givenSumPairs(Node* head, int target) {
+        vector<vector<int>> ans;
+        Node* temp = head;
+        while(temp->next!= nullptr){
+            temp = temp->next;
+        }
+        Node* left = head;
+        Node* right = temp;
+        while(left->data < right->data){
+            if( left->data+ right->data == target){
+                ans.push_back({left->data,right->data});
+                left = left->next;
+                right = right->prev;
+            }
+            else if(left->data+ right->data > target){
+                right = right->prev;
+            }
+            else{
+                left = left->next;
+            }
+        }
+        return ans;
+        
+    }
+};
