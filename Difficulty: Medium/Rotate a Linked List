@@ -1,0 +1,38 @@
+/* Linked List Node Structure
+class Node {
+    int data;
+    Node* next;
+    Node(int x) {
+        data = x;
+        next = nullptr;
+    }
+}; */
+
+class Solution {
+  public:
+    Node* rotate(Node* head, int k) {
+        if(head== nullptr || head->next == nullptr){
+            return head;
+        }
+        Node* tail = head;
+        int len =1;
+        while(tail->next!= nullptr){
+            len++;
+            tail = tail->next;
+        }
+        int step = k % len ;
+        if( step == 0){
+            return head;
+        }
+        tail->next = head;
+        Node* temp  = head;
+        step--;
+        while( step>0){
+            step--;
+            temp = temp->next;
+        }
+        Node* newhead = temp->next ;
+        temp->next = nullptr;
+        return newhead;
+    }
+};
