@@ -1,0 +1,63 @@
+/* Structure of Linked List Node
+class Node {
+public:
+    int data;
+    Node* next;
+    Node* bottom;
+
+    Node(int x) {
+        data = x;
+        next = nullptr;
+        bottom = nullptr;
+    }
+};*/
+
+class Solution {
+  public:
+   Node* merge(Node* list1 , Node* list2){
+       Node dummy(0);
+       Node* temp = &dummy;
+       while(list1!= nullptr && list2!= nullptr){
+           if(list1->data <= list2->data){
+                temp->bottom = list1;
+                list1 = list1->bottom;
+           }
+           else{
+               temp->bottom = list2;
+               list2 = list2->bottom;
+           }
+           temp = temp->bottom;
+           temp->next = nullptr;
+       }
+       if( list1 == nullptr) temp->bottom =list2;
+       else temp->bottom = list1;
+       return dummy.bottom;
+   }
+    Node* flatten(Node* head) {
+        if(head == nullptr || head->next ==nullptr ){
+            return head;
+        }
+        vector<Node*>lists;
+        while( head!=nullptr){
+         Node*nxt = head->next;
+         head->next = nullptr;
+         lists.push_back(head);
+         head = nxt;
+        }
+        while( lists.size()>1){
+            vector<Node*> merged;
+            for (int i = 0; i < (int)lists.size(); i += 2) {
+                if (i + 1 < (int)lists.size()) {
+                    merged.push_back(merge(lists[i], lists[i + 1]));
+                } 
+                else {
+                    merged.push_back(lists[i]);
+                }
+            }
+                lists = move(merged);
+        }
+        return lists[0];
+    
+    }
+    
+};
