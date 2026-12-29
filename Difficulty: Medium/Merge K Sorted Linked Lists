@@ -1,0 +1,57 @@
+/* Linked List Node Structure
+class Node {
+  public:
+    int data;
+    Node* next;
+    Node(int x){
+        data = x;
+        next = nullptr;
+    }
+};
+*/
+
+class Solution {
+  public:
+    Node *merge(Node *list1, Node *list2) {
+      if (list1 == nullptr && list2 == nullptr) {
+        return nullptr;
+      }
+      if (list1 == nullptr)
+        return list2;
+      if (list2 == nullptr)
+        return list1;
+      Node dummy(0);
+      Node *tail = &dummy;
+      while (list1 != nullptr && list2 != nullptr) {
+        if (list1->data <= list2->data) {
+          tail->next = list1;
+          list1 = list1->next;
+        } else {
+          tail->next = list2;
+          list2 = list2->next;
+        }
+        tail = tail->next;
+      }
+      if (list2 == nullptr)
+        tail->next = list1;
+      else
+        tail->next = list2;
+      return dummy.next;
+    }
+    Node *mergeKLists(vector<Node *> &arr) {
+      if (arr.empty())
+        return nullptr;
+       int n = arr.size();
+             for (int step = 1; step < n; step *= 2) {
+               for (int i = 0; i + step < n; i += step * 2) {
+                 arr[i] = merge(arr[i], arr[i + step]);
+               }
+             }
+             return arr[0];
+           }                         /* Node *head = arr[0];
+                                       for (int i = 1; i < arr.size(); i++) {
+                                          head = merge(head, arr[i]);
+                                        }
+                                          return head;
+                                  */
+};
